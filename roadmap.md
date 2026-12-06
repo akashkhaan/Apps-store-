@@ -1,0 +1,10 @@
+- [x] Add admin editing for existing apps: description, screenshots, video first, location and top Save; verify saved public details.
+- [x] Stabilize mobile file selections and show actionable upload errors.
+- [x] Simplify Download and verify real percentage with circular icon progress on a live 24.6 MB download and mobile layout; no simulated phone installation controls.
+- [x] Make the icon progress compact beside the app name; verify the top-right app-link copy, mobile/desktop layout and real APK download.
+- [x] Run preparation tests and verify signed-in missing-file recovery and server rejection without creating app rows.
+- [ ] Autofill package name, version name, version code and icon from the selected APK; verify with a real APK.
+- [ ] Verify a real APK on the affected phone; blocked until the owner supplies the APK and tries the updated preview.
+- [x] Provide an easy, secure way to connect the requested GitHub repository without exposing its token.
+- [ ] Put the PixelGram Downloader website source in the supplied GitHub repository; blocked because the target repository is empty and this project is not connected to it through Git sync.
+- [ ] Build signed Android APKs that update existing installs; blocked until the Android app source/build files and signing setup are available.
