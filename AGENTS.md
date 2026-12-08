@@ -18,3 +18,7 @@
 - APKs live in the private `apks` bucket at immutable `{appId}/{releaseId}.apk` paths; public downloads only via 2-minute signed links for the app's current approved release. Why: pending/rejected binaries must never be reachable.
 - Media bucket is private; storage policy only lets anyone sign icons/screenshots of approved apps. Why: workspace blocks public buckets.
 - Download count = one issued link per client (IP+UA hash) per release per day, incremented only by the service-role `record_download` function. Why: no public increments.
+
+- Android wraps the configured HTTPS website with Capacitor; the native updater reads only a separate public updates repository. Why: source privacy must not block installed apps and no GitHub credential belongs in an APK.
+- Release builds reuse the encrypted Actions signing identity and derive version codes from workflow run numbers; publication is append-only and rejects stale reruns. Why: Android updates preserve app data only with stable package/signing and monotonic versions.
+- Native update installation requires exact package, version, SHA-256 and installed signing-certificate matches before opening Android's installer. Why: a manifest alone is not authority to replace the installed app.
