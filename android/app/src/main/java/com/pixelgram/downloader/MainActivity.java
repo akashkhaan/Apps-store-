@@ -11,10 +11,11 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
-import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.getcapacitor.BridgeActivity;
 import org.json.JSONArray;
@@ -37,12 +38,22 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(state);
         Button updates = new Button(this);
         updates.setText("App update"); updates.setOnClickListener(v -> check(true));
-        // Native control stays available even if the hosted website is offline.
-        FrameLayout frame = new FrameLayout(this);
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END | Gravity.BOTTOM);
-        params.setMargins(0, 0, 16, 24);
-        frame.addView(updates, params);
-        addContentView(frame, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        // Reserve a native header so update controls never cover website buttons.
+        ViewGroup content = findViewById(android.R.id.content);
+        View website = content.getChildAt(0);
+        if (website != null) {
+            content.removeView(website);
+            LinearLayout shell = new LinearLayout(this); shell.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout header = new LinearLayout(this); header.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            TextView name = new TextView(this); name.setText("PixelGram Downloader"); name.setTextSize(16);
+            int margin = (int)(12 * getResources().getDisplayMetrics().density);
+            name.setPadding(margin, 0, margin, 0);
+            header.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            header.addView(updates, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            shell.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            shell.addView(website, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            content.addView(shell, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
         UpdateCheckWorker.schedule(this);
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 710);
